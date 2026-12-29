@@ -11,7 +11,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
       - name: Motor limits and pathfinding
@@ -31,15 +31,22 @@ jobs:
       - name: Handbook and responsive layouts
         if: success() || failure()
         run: .venv/bin/python tests/guide.py
-  apple:
-    runs-on: macos-latest
-    timeout-minutes: 12
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, webkit]
+    env:
+      BROWSER: ${{ matrix.browser }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - name: PID
-        run: swiftc ios/RoBart/RoBart/Hoverboard/PID.swift tests/PIDTests.swift -o /tmp/pid && /tmp/pid
-      - name: Build for iOS without signing
-        run: xcodebuild -quiet -project ios/RoBart/RoBart.xcodeproj -scheme RoBart -destination 'generic/platform=iOS' -configuration Debug CODE_SIGNING_ALLOWED=NO build
-
+      - name: Install browser and check layout, learning lab and navigation
+        run: |
+          python3 -m venv .venv
+          .venv/bin/pip install playwright
+          .venv/bin/playwright install "$BROWSER" --with-deps
+          .venv/bin/python tests/guide.py

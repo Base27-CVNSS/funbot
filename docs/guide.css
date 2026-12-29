@@ -1,3 +1,4 @@
+/* Copyright (c) 2026 Long Ngo · SPDX-License-Identifier: MIT */
 @font-face{font-family:Be;src:url("assets/BeVietnamPro-Regular.ttf") format("truetype");font-weight:400;font-display:swap}
 @font-face{font-family:Be;src:url("assets/BeVietnamPro-SemiBold.ttf") format("truetype");font-weight:600;font-display:swap}
 @font-face{font-family:Be;src:url("assets/BeVietnamPro-Bold.ttf") format("truetype");font-weight:700;font-display:swap}
@@ -153,3 +154,37 @@ body{font-size:10pt}.wrap{width:100%}#nav,.actions,.meta,.machine,.progress,.ste
 .hero,.split,.detail,.modes{display:block;padding:0}.hero h1{font-size:24pt}.hero h1 br{display:none}.hero h1 br:after{content:' '}.hero h1{display:none}.intro:before{content:'FunBot · Robot hiện diện từ xa bằng iPhone';font-weight:bold;font-size:18pt}
 article[hidden]{display:block!important}article{break-before:page}article:first-child{break-before:auto}#tong-quan,#in-3d,#hoi-dap,pre{background:white;color:black}.bom label,tr,pre,details,.modes>div{break-inside:avoid}.chapter,#dieu-khien,.split{padding:14px 0}h2,h3,h4,summary{break-after:avoid}pre{padding:8px;border:1px solid #aaa}h2{font-size:20pt}h3{font-size:16pt}
 }
+
+/* Phòng thực hành và thông tin tác giả */
+:root{--ink:#141414;--muted:#515151;--surface:#f8f8f8;--line:#dedede;--accent:#ff5b21}
+#tong-quan{background:#fcfcfc}
+.lab{margin:28px 0;padding:clamp(22px,3vw,42px);border-radius:18px;background:#151515;color:white;display:grid;grid-template-columns:1.12fr 1fr;gap:6%;align-items:center}
+.lab .kicker{color:#ff955e}.lab p{font-size:16px;margin:14px 0 21px;color:#dedede}
+.labkeys{display:flex;gap:8px;flex-wrap:wrap}.labkeys button{border-radius:9px;border:1px solid #555;background:#292929;padding:10px 15px;font-size:14px;min-height:46px;font-weight:600;touch-action:manipulation}
+.labkeys button:nth-child(2),.labkeys button:hover{background:#ff7136;color:#141414;border-color:#ff7136}.labkeys button:active{transform:translateY(2px)}
+.labkeys button:last-child{background:none;border-color:transparent;color:#eee}
+.lab output{display:block;font-size:14px;color:#ffc4a4;margin-top:14px;min-height:1.8em}
+.arena{display:block;width:100%;height:auto;border-radius:12px;border:1px solid #474747;background:#1c1c1c}
+footer{background:#141414;color:white}footer .wrap{font-size:14px;padding:40px 0}
+footer .brand{font-size:24px}
+.credit p{margin-top:15px;color:#d2d2d2}
+.credit strong{color:white}.terms{line-height:2.1;color:#d2d2d2}
+.terms a{color:#ff9b6c;text-underline-offset:3px}.terms a:hover{text-decoration:underline}
+.up{border:1px solid #555;border-radius:50%;font-size:22px;width:44px;height:44px;display:grid;place-items:center}.up:hover{border-color:var(--accent);color:var(--accent)}
+#menu,.tag,.prints a{min-height:40px}
+.tag{min-height:unset;padding-top:15px}
+.prints a{padding:6px 0}
+@media(max-width:900px){
+.lab{grid-template-columns:1fr;gap:22px}.arena{max-width:580px;margin:auto}.up{margin-left:auto}
+}
+@media(max-width:550px){
+.lab{padding:20px 16px}.lab p,.intro p,.modes p,details p{font-size:16px}.labkeys{display:grid;grid-template-columns:repeat(2,1fr)}
+.labkeys button{padding:8px}.lab output{min-height:3.5em;font-size:13px}
+footer .wrap{font-size:13px;position:relative}.up{position:absolute;right:0;top:32px}
+.eyebrow,.eyebrow span{font-size:10px}.steps a{font-size:13px}.intro h1{letter-spacing:-.055em}
+.btn.github,#menu{min-height:44px}#menu{width:40px;margin-left:8px}.sidecard,.bom label{font-size:15px}
+#nav nav a{min-height:48px}
+}
+@media(max-width:360px){.steps a{padding:11px 7px;font-size:12px}.meta span{gap:3px}.meta svg{width:14px}.actions .btn{font-size:12px;padding:0 8px}.eyebrow,.eyebrow span{font-size:9px}}
+@media print{.lab{display:block;border:1px solid #333;color:black;background:white}.lab p,.lab .kicker,footer,.terms,.credit p,.credit strong,.terms a{color:black}.labkeys,.lab output,.arena,.up{display:none}footer{background:white}footer .wrap{padding:10px 0}}
+

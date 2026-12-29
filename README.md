@@ -1,5 +1,7 @@
 # FunBot · Robot hiện diện từ xa bằng iPhone
 
+**Long Ngo phát triển · Mã nguồn phục vụ học tập.**
+
 [**Mở sổ tay DIY tiếng Việt**](https://base27-cvnss.github.io/funbot/) · [Mẫu in 3D](docs/assets/funbot-3d.zip) · [Tải mã nguồn](https://github.com/Base27-CVNSS/funbot/archive/refs/heads/main.zip)
 
 <img src="docs/assets/funbot.webp" alt="Hình minh họa FunBot. Đo kích thước trên phần cứng thực tế." width="350">
@@ -7,6 +9,16 @@
 Dùng iPhone để quan sát, trò chuyện và thử điều khiển đế hai bánh trong cùng mạng riêng. FunBot kế thừa phần cứng, ứng dụng iOS và firmware của [RoBart](https://github.com/cryptofundsasia-code/RoBart/tree/5c519ebf123f4c895bd4fc73e289f15e524180b5). Trải nghiệm gọi và điều khiển qua trình duyệt lấy cảm hứng từ [OhmniLabs](https://ohmnilabs.zendesk.com/hc/en-us/articles/115000849233-What-do-I-need-to-connect-and-control-Ohmni). Dự án độc lập, không cần tài khoản Ohmni hay khóa API AI.
 
 > **Chỉ thử động cơ trên giá kê cố định, hai bánh cách mặt đất.** Cần người trực ngắt nguồn độc lập. Chưa hiệu chuẩn trên xe thật. WebRTC không bảo đảm lệnh dừng tới nơi, STOP không phanh tức thời. BLE chưa có xác thực bổ sung. Không chở người hoặc chạy tự do.
+
+## Giấy phép
+
+| Thành phần | Phạm vi |
+|---|---|
+| [MIT © 2026 Long Ngo](docs/LICENSE-MIT.txt) | Giao diện sổ tay viết độc lập (index.html, docs/index.html, docs/guide.css, docs/guide.js, docs/assets/icon.svg) và [mô phỏng hai bánh](docs/lab.js). |
+| [GNU GPL v3](LICENSE) | Các thành phần RoBart và bản sửa đổi, bao gồm ứng dụng iOS, firmware, mã điều khiển WebRTC tích hợp, công cụ đi kèm và tệp cơ khí gốc. Giữ nguyên thông báo GPL-3.0-or-later nếu có. |
+| [SIL OFL](docs/assets/OFL.txt) | Be Vietnam Pro từ Google Fonts. Các thư viện bên thứ ba giữ giấy phép riêng. |
+
+Mục đích của dự án là học tập. Các quyền sao chép, sử dụng và phân phối tuân theo giấy phép của từng thành phần. Bắt đầu bằng [mô phỏng trên trình duyệt](https://base27-cvnss.github.io/funbot/#mo-phong) để tìm hiểu truyền động vi sai khi chưa có robot.
 
 ## Thử gọi trước khi lắp khung
 

@@ -1,14 +1,18 @@
 <!doctype html>
+<!-- Copyright (c) 2026 Long Ngo · SPDX-License-Identifier: MIT · independent educational website -->
 <html lang="vi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Long Ngo">
+<meta name="theme-color" content="#151515">
 <meta name="description" content="Tự chế robot hiện diện từ xa bằng iPhone. Tải mẫu in 3D, tra chân Feather, nạp firmware và thử gọi video WebRTC trong mạng riêng.">
 <title>FunBot — Tự chế robot hiện diện từ xa bằng iPhone</title>
 <link rel="icon" href="assets/icon.svg">
 <link rel="preload" href="assets/BeVietnamPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
 <link rel="stylesheet" href="guide.css">
 <script src="guide.js" defer></script>
+<script src="lab.js" defer></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
@@ -38,9 +42,9 @@
 <section id="tong-quan">
 <div class="wrap hero">
 <div class="intro">
-<div class="eyebrow"><span><i></i> DỰ ÁN DIY</span><b></b> ROBOT HIỆN DIỆN TỪ XA</div>
+<div class="eyebrow"><span><i></i> DỰ ÁN DIY</span><b></b> SỔ TAY ROBOT HỌC</div>
 <h1>Biến <em>iPhone</em><br>thành robot<br>hiện diện từ xa<span>.</span></h1>
-<p>Tự lắp FunBot từ khung xe điện tự cân bằng và iPhone. Quan sát qua camera, trò chuyện và học cách điều khiển robot qua mạng Wi-Fi.</p>
+<p>Tận dụng hai bánh xe điện tự cân bằng và camera iPhone để chế tạo FunBot. Học cách lắp khung, nối mạch và điều khiển robot qua Wi-Fi.</p>
 <div class="actions">
 <a class="btn orange" href="#huong-dan">Bắt đầu chế tạo<svg><use href="#arrow"/></svg></a>
 <a class="btn video" href="https://www.youtube.com/watch?v=M3eoZ8f6cRU" target="_blank" rel="noopener" title="Video lắp ráp RoBart trên YouTube"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><path stroke="none" fill="currentColor" d="M10 7.7v8.6l6.5-4.3z"/></svg>Xem video</a>
@@ -128,12 +132,13 @@ cd funbot</code></pre>
 </ol>
 <pre><code>https://adafruit.github.io/arduino-board-index/package_adafruit_index.json</code></pre>
 <ol start="2">
-<li>Trong <b>Boards Manager</b>, tìm và cài <b>Adafruit nRF52 by Adafruit</b>. Chọn Tools → Board → Adafruit Feather nRF52832 và cổng USB vừa xuất hiện. Xem <a href="https://learn.adafruit.com/bluefruit-nrf52-feather-learning-guide/arduino-bsp-setup">hướng dẫn cài đặt theo hệ điều hành</a> nếu chưa thấy cổng.</li>
-<li>Vào <b>Library Manager</b>, cài <code>nRF52_PWM</code>. Mở <code>hoverboard/hoverboard.ino</code> ngay trong thư mục chứa các tệp .hpp và .cpp. Bấm Verify. Nếu gặp lỗi thiếu bluefruit.h, kiểm tra lại gói bo đã chọn.</li>
+<li>Trong <b>Boards Manager</b>, tìm và cài <b>Adafruit nRF52 by Adafruit</b> phiên bản 1.7.0. Chọn Tools → Board → Adafruit Feather nRF52832 và cổng USB vừa xuất hiện. Xem <a href="https://learn.adafruit.com/bluefruit-nrf52-feather-learning-guide/arduino-bsp-setup">hướng dẫn cài đặt theo hệ điều hành</a> nếu chưa thấy cổng.</li>
+<li>Vào <b>Library Manager</b>, cài <code>nRF52_PWM</code> phiên bản 1.0.1. Mở <code>hoverboard/hoverboard.ino</code> ngay trong thư mục chứa các tệp .hpp và .cpp. Bấm Verify. Nếu gặp lỗi thiếu bluefruit.h, kiểm tra lại gói bo đã chọn.</li>
 <li>Bấm <b>Upload</b>. Sau khi hoàn tất, mở Serial Monitor, chọn <b>115200 baud</b> và nhấn Reset trên bo. Tìm hai dòng sau.</li>
 </ol>
 <pre><code>Starting to advertise...
 Setup complete</code></pre>
+<p>Nếu dùng Linux và gặp lỗi thiếu <code>adafruit-nrfutil</code>, cài công cụ đóng gói DFU theo <a href="https://github.com/Base27-CVNSS/funbot/blob/main/.github/workflows/feather.yml">cấu hình biên dịch đã kiểm tra</a> và mở lại Arduino IDE.</p>
 <p>Nhật ký này cho biết mã đã chạy tới cuối hàm khởi tạo. Giữ nguyên trạng thái ngắt động lực để thử ghép Bluetooth với iPhone. Nếu không kết nối được, ngắt các thiết bị khác đang giữ kết nối với bo.</p>
 </article>
 <article id="ios">
@@ -193,6 +198,26 @@ Setup complete</code></pre>
 <div><b>Đế bo · USB vào trong</b><a href="https://raw.githubusercontent.com/Base27-CVNSS/funbot/main/parts/Hoverboard%20Circuit%20Board%20Mounting%20Plate%20-%20Front%20Mount%20-%20USB%20Inwards.stl" download><svg><use href="#download"/></svg>STL</a></div>
 <div><b>Đế bo · USB ra ngoài</b><a href="https://raw.githubusercontent.com/Base27-CVNSS/funbot/main/parts/Hoverboard%20Circuit%20Board%20Mounting%20Plate%20-%20Front%20Mount%20-%20USB%20Outwards.stl" download><svg><use href="#download"/></svg>STL</a></div></div></div></section>
 <section class="wrap" id="dieu-khien"><div class="kicker">THỰC HÀNH TRÊN MẠNG NỘI BỘ</div><h2>Điều khiển và gọi video</h2>
+<div class="lab" id="mo-phong">
+<div>
+<div class="kicker">MÔ PHỎNG · KHÔNG CẦN PHẦN CỨNG</div>
+<h3>Hai bánh xe đổi hướng thế nào?</h3>
+<p>Bấm <b>Tiến</b> để hai bánh cùng lăn về trước. Bấm <b>Trái</b> hoặc <b>Phải</b> để chúng quay ngược chiều nhau, giúp robot xoay tại chỗ 45°. Thử vẽ một hình vuông bằng cách tiến hai lần rồi rẽ cùng một phía hai lần ở mỗi góc.</p>
+<div class="labkeys"><button data-motion="-1,1" aria-label="Xoay trái 45 độ">↶ Trái</button><button data-motion="1,1" aria-label="Tiến một ô">↑ Tiến</button><button data-motion="1,-1" aria-label="Xoay phải 45 độ">Phải ↷</button><button data-motion="0,0">Đặt lại</button></div>
+<output id="reading" aria-live="polite"></output>
+</div>
+<svg class="arena" viewBox="0 0 440 280" role="img" aria-label="Sơ đồ đường đi của robot mô phỏng nhìn từ trên xuống">
+<defs><pattern id="squares" width="40" height="40" x="20" patternUnits="userSpaceOnUse"><path d="M0 40V0H40" stroke="#414141" stroke-width="1.5"/><circle r="2" fill="#8f8f8f" stroke="none"/></pattern></defs>
+<rect width="440" height="280" fill="url(#squares)" stroke="none"/>
+<circle cx="220" cy="160" r="7" stroke="#ff9153" stroke-width="2"/>
+<polyline id="trail" stroke="#ff752e" stroke-width="3" stroke-dasharray="5 5"/>
+<g id="robot" transform="translate(220 160)" stroke="#121212">
+<rect x="-17" y="-17" width="34" height="34" rx="7" fill="#ff6823"/>
+<rect x="-23" y="-12" width="9" height="24" rx="3" fill="white"/>
+<rect x="14" y="-12" width="9" height="24" rx="3" fill="white"/>
+<path d="M-7 3 0-8 7 3M0-6v14" stroke-width="3"/>
+</g></svg>
+</div>
 <div class="modes">
 <div><svg><use href="#video"/></svg><h3>Gọi thử bằng iPhone</h3><p>Dùng hai trình duyệt qua HTTPS trong cùng mạng. Đặt iPhone với màn hình hướng về người đối diện. Trên máy tính chọn tạo cuộc gọi, trên iPhone chọn nhận. Trao đổi mã riêng để thấy và nghe nhau. Không cần LiDAR hoặc bo mạch.</p>
 <a class="btn orange" href="teleop/RoBartLAN.html?call">Mở cuộc gọi thử<svg><use href="#arrow"/></svg></a></div>
@@ -213,5 +238,14 @@ Setup complete</code></pre>
 <details><summary>Nguồn tài liệu và giới hạn thử nghiệm?</summary><p>Tham khảo <a href="https://github.com/cryptofundsasia-code/RoBart/tree/5c519ebf123f4c895bd4fc73e289f15e524180b5">mã RoBart</a>, <a href="https://learn.adafruit.com/bluefruit-nrf52-feather-learning-guide/device-pinout">Adafruit</a>, <a href="https://developer.apple.com/documentation/arkit/arframe/scenedepth">Apple ARKit</a> và <a href="https://www.cpsc.gov/Newsroom/News-Releases/2024/CPSC-Urges-Consumers-to-Not-Buy-or-Use-Universal-Chargers-with-Micromobility-Products-Due-to-Fire-Hazard">khuyến cáo sạc pin của CPSC</a>. Các bài thử phần mềm trong kho không đo được độ bền cơ khí, dòng tải hay thời gian dừng bánh thật.</p></details>
 </div></div></section>
 </main>
-<footer><div class="wrap"><a href="#tong-quan" class="brand"><img src="assets/icon.svg" width="30" height="30" alt="">FunBot</a><span>Base27-CVNSS · Dựa trên <a href="https://github.com/trzy/RoBart">RoBart của Bart Trzynadlowski</a></span><a href="https://github.com/Base27-CVNSS/funbot/blob/main/LICENSE">GNU GPL v3</a></div></footer>
+<footer><div class="wrap">
+<div class="credit"><a href="#tong-quan" class="brand"><img src="assets/icon.svg" width="32" height="32" alt="">FunBot</a>
+<p><strong>Long Ngo phát triển</strong> · Mã nguồn phục vụ học tập.</p></div>
+<div class="terms">
+<a href="LICENSE-MIT.txt">Giấy phép MIT</a> · Giao diện sổ tay và mô phỏng<br>
+<a href="https://github.com/Base27-CVNSS/funbot/blob/main/LICENSE">GPL v3</a> · Phần kế thừa <a href="https://github.com/cryptofundsasia-code/RoBart">RoBart</a> của Bart Trzynadlowski<br>
+<a href="https://fonts.google.com/specimen/Be+Vietnam+Pro">Be Vietnam Pro</a> · Google Fonts · <a href="assets/OFL.txt">SIL OFL</a>
+</div>
+<a class="up" href="#tong-quan" aria-label="Về đầu trang">↑</a>
+</div></footer>
 </body></html>
