@@ -193,28 +193,28 @@ struct SettingsView: View {
                             SecureField("Khóa API Anthropic", text: $_settings.anthropicAPIKey, prompt: Text("..."))
                                 .multilineTextAlignment(.trailing)
                         } label: {
-                            Text("Khóa API Anthropic"))
+                            Text("Khóa API Anthropic")
                         }
 
                         LabeledContent {
                             SecureField("Khóa API OpenAI", text: $_settings.openAIAPIKey, prompt: Text("..."))
                                 .multilineTextAlignment(.trailing)
                         } label: {
-                            Text("Khóa API OpenAI"))
+                            Text("Khóa API OpenAI")
                         }
 
                         LabeledContent {
                             SecureField("Khóa API Mistral", text: $_settings.mistralAPIKey, prompt: Text("..."))
                                 .multilineTextAlignment(.trailing)
                         } label: {
-                            Text("Khóa API Mistral"))
+                            Text("Khóa API Mistral")
                         }
 
                         LabeledContent {
                             SecureField("Khóa API Deepgram", text: $_settings.deepgramAPIKey, prompt: Text("..."))
                                 .multilineTextAlignment(.trailing)
                         } label: {
-                            Text("Khóa API Deepgram"))
+                            Text("Khóa API Deepgram")
                         }
 
                         // How the "drive-to" button functions

@@ -11,12 +11,14 @@ concurrency:
   cancel-in-progress: true
 jobs:
   apple:
-    runs-on: macos-15-intel
-    timeout-minutes: 12
+    runs-on: macos-15
+    timeout-minutes: 18
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
+      - name: Parse iOS Swift files
+        run: find ios/RoBart/RoBart -name "*.swift" -print0 | xargs -0 swiftc -frontend -parse
       - name: PID
         run: swiftc ios/RoBart/RoBart/Hoverboard/PID.swift tests/PIDTests.swift -o /tmp/pid && /tmp/pid
       - name: Build for iOS without signing
