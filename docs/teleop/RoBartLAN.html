@@ -1,0 +1,320 @@
+<!doctype html>
+<!-- FunBot, 29-12-2026. Based on RoBart LAN. SPDX-License-Identifier: GPL-3.0-or-later -->
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="referrer" content="no-referrer">
+<title>FunBot · Điều khiển trong mạng riêng</title>
+<style>
+@font-face{font-family:Be;src:url('../assets/BeVietnamPro-Regular.ttf')}@font-face{font-family:Be;src:url('../assets/BeVietnamPro-Bold.ttf');font-weight:700}
+*{box-sizing:border-box}
+body{margin:0;color:#f1f4f4;background:#13171a;font:15px/1.6 Be,system-ui,sans-serif}
+main{max-width:780px;padding:20px;margin:auto}
+a{color:#fe996e;text-decoration:none}header,section{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:clamp(18px,3vw,25px);letter-spacing:-.6px;margin:12px 0}
+output{font-size:14px;color:#ffab80;overflow-wrap:anywhere}
+details,figure{padding:18px;background:#1e2429;border:1px solid #374046;border-radius:16px;margin:12px 0}
+summary,button,label{cursor:pointer}summary{font-weight:700}
+textarea,button{background:#303941;color:inherit;border:1px solid #465058;border-radius:10px;padding:10px;font:inherit}
+textarea{padding:8px;width:100%;margin:6px 0;display:block;font:13px/1.45 monospace;height:70px;resize:vertical}
+button{font-weight:700;flex:1;touch-action:none;user-select:none;-webkit-user-select:none;min-height:45px}
+button:hover{background:#434e56}button:disabled{opacity:.48;cursor:default}button:enabled:active,#pair,#apply{background:#ff7036;color:#1a100b}
+p,small{font-size:14px;color:#c9d1d6}input{width:18px;height:18px;vertical-align:middle;accent-color:#ff7036}
+figure{display:grid;place-items:center;position:relative;aspect-ratio:16/10;overflow:hidden;background:#0b0f11}
+#view,video{position:absolute;width:100%;height:100%;object-fit:contain;inset:0;background:#070a0b}
+#self{width:22%;height:28%;inset:auto 10px 10px auto;border-radius:10px;object-fit:cover;transform:scaleX(-1)}
+#stop{background:#bc2734;color:white;padding:14px;width:100%;margin:12px 0}
+#pilot button{font-size:16px}#copy{flex:0 0 auto;font-size:12px;padding:4px 9px;min-height:30px}
+#mediaControls{margin:12px 0}#end{border-color:#ae5358;color:#ffb6b8}
+#outrow{margin-top:12px}.native main{padding:4px}.native #room{max-height:60vh;margin:auto}
+#live{color:#9ce4c2}#note{color:#ffb098}#retry{display:inline-block;margin:15px 0}
+[hidden]{display:none!important}
+@media(max-width:480px){main{padding:13px}details{padding:14px}section{gap:6px}button{font-size:14px;padding:10px 7px}#pilot button{font-size:14px}}
+</style>
+</head>
+<body><main>
+<a href="../index.html#dieu-khien" id="back">← Về sổ tay FunBot</a>
+<header><h1 id="title">FunBot · Thử bánh</h1><output id="state" aria-live="polite">Chưa kết nối</output></header>
+<details id="setup" open><summary>Ghép nối thủ công</summary>
+<p id="guide">Giữ khung trên giá kê, hai bánh rời mặt đất. Mở WebRTC trong ứng dụng iOS, gửi mã mời sang iPhone và dán mã trả lời vào ô nhận bên dưới.</p>
+<section id="roles" hidden><button id="start">Tạo cuộc gọi</button><button id="receive">Nhận cuộc gọi</button></section>
+<div id="fields">
+<p id="choice"><label><input id="media" type="checkbox"> <span id="mediaLabel">Gửi thêm hình và tiếng của tôi đến iPhone</span></label></p>
+<section><button id="pair">Tạo mã mời</button></section>
+<section id="outrow"><label for="out">Mã gửi</label><button id="copy" disabled>Sao chép</button></section>
+<textarea id="out" readonly spellcheck="false" placeholder="Chờ tạo mã…"></textarea>
+<label for="input">Mã nhận</label><textarea id="input" maxlength="65536" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="Dán mã từ thiết bị bên kia"></textarea>
+<section><button id="apply">Xác nhận</button></section>
+</div>
+<small>Chỉ trao đổi mã với người đã xác minh trong cùng mạng riêng. Hỏi ý kiến mọi người trước khi bật camera và micrô.</small>
+</details>
+<p id="note" role="alert"></p>
+<figure id="room" hidden><span>Đang chờ bên kia…</span><video playsinline autoplay id="remote" hidden></video><video playsinline muted autoplay id="self" hidden></video></figure>
+<div id="pilot">
+<figure><span>Đang chờ ảnh ARKit</span><img id="view" hidden alt="Camera sau iPhone"></figure>
+<section><button disabled data-dir="left">↶ Trái</button><button disabled data-dir="forward">↑ Tiến</button><button disabled data-dir="right">Phải ↷</button></section>
+<button id="stop">DỪNG VÀ KHÓA</button>
+<small>Chỉ thử trên giá kê sau khi mở khóa tại iPhone. Giữ nút để quay bánh, thả để dừng. Khóa động cơ vẫn giữ phiên chia sẻ hình ảnh.</small>
+</div>
+<p id="live" role="status"></p>
+<section id="mediaControls">
+<button id="play" hidden>Phát hình và tiếng</button><button id="mute" hidden>Tắt micrô</button><button id="camera" hidden>Tắt camera</button><button id="end">Kết thúc phiên</button>
+</section>
+<a id="retry" hidden href="">Bắt đầu phiên mới</a>
+<script>
+'use strict'
+const el = id => document.getElementById(id)
+const native = window.webkit?.messageHandlers?.robart
+const call = !native && window.location?.search === '?call'
+const post = data => native?.postMessage(data)
+const statusText = text => el('state').textContent = text
+const controls = [...document.querySelectorAll('[data-dir]')]
+const label = call ? 'funbot-call-1' : 'robart-1'
+const setDisabled = disabled => controls.forEach(b=>b.disabled=disabled)
+let link, held='idle', last=0, busy=false, packet='', generation=0
+let answer = !!native, stream, finished=false, waiting=false, timer, activePointer=null
+if (!window.RTCPeerConnection) {
+  statusText('Trình duyệt thiếu WebRTC')
+  el('fields').hidden=el('pilot').hidden=el('roles').hidden=true
+  throw Error('WebRTC unavailable')
+}
+const pc = new RTCPeerConnection({iceServers:[]})
+function send(data) {
+  if(link?.readyState==='open') {
+    try { link.send(data) } catch { fail() }
+  }
+}
+function release(){
+  held='idle'
+  activePointer=null
+  if (!native && !call) send('idle')
+}
+function stop(){
+  if(call) return
+  release()
+  generation++
+  if (native) post('stop')
+  else send('stop')
+}
+function endSession(reason='Đã kết thúc phiên'){
+  if(finished) return
+  finished=true
+  clearTimeout(timer)
+  stop()
+  if(native) post('end')
+  stream?.getTracks().forEach(t=>t.stop())
+  el('self').srcObject=el('remote').srcObject=null
+  el('view').hidden=el('setup').hidden=el('pilot').hidden=el('room').hidden=el('mediaControls').hidden=true
+  el('out').value=el('input').value=el('live').textContent=''
+  el('retry').hidden=!!native
+  setDisabled(true)
+  link?.close()
+  pc.close()
+  statusText(reason)
+  el('note').textContent=native?'Đóng bảng WebRTC và mở lại để tạo phiên khác.':''
+}
+window.endSession=endSession
+function fail(){endSession('Mất kết nối · Đã kết thúc phiên')}
+function attach(channel){
+  if(finished || link || channel.label!==label) return channel.close()
+  link=channel
+  link.onclose=link.onerror=fail
+  link.onopen=()=>{
+    if(finished)return
+    clearTimeout(timer)
+    el('setup').open=false
+    el('out').value=el('input').value=''
+    el('copy').disabled=true
+    statusText('Đã kết nối')
+    if(native) post('ready')
+  }
+  link.onmessage=({data})=>{
+    if(finished || call) return
+    if(typeof data!=='string'||data.length>16384) return fail()
+    if(native) {
+      if(data==='ready'||data==='end')return fail()
+      return post(data)
+    }
+    if(data.startsWith('+')){
+      packet+=data.slice(1)
+      if(packet.length>400000) fail()
+      return
+    }
+    if(!data.startsWith('!') || busy || !packet) return fail()
+    const id=data.slice(1), stamp=generation
+    const img=el('view')
+    busy=true
+    img.onload=()=>{
+      if(finished)return
+      busy=false
+      img.hidden=false
+      last=performance.now()
+      setDisabled(document.hidden)
+      statusText('Có tín hiệu ảnh')
+      send(id+'|'+(stamp===generation && !document.hidden ? held : 'idle'))
+    }
+    img.onerror=fail
+    img.src='data:image/jpeg;base64,'+packet
+    packet=''
+  }
+}
+window.pushFrame=(id,jpeg)=>{
+  if(!native||finished||link?.readyState!=='open'||link.bufferedAmount>64000) return false
+  for(let i=0;i<jpeg.length;i+=12000) send('+'+jpeg.slice(i,i+12000))
+  send('!'+id)
+  return !finished
+}
+function chooseRole(receiver){
+  answer=receiver
+  el('fields').hidden=false
+  el('roles').hidden=el('choice').hidden=true
+  el('pair').hidden=answer
+  el('apply').disabled=!answer
+  el('guide').textContent=answer
+    ?'Dán mã mời từ máy gọi rồi xác nhận để bật camera và micrô. Chuyển mã trả lời về máy gọi.'
+    :'Tạo mã mời để bật camera và micrô, gửi mã cho máy nhận. Dán mã trả lời rồi xác nhận.'
+}
+if(native){
+  document.body.className='native'
+  el('pilot').hidden=el('pair').hidden=el('back').hidden=true
+  el('title').textContent='FunBot · iPhone'
+  el('mediaLabel').textContent='Cho phép đàm thoại nếu máy tính gửi kèm hình và tiếng'
+  el('guide').textContent='Dán mã mời và xác nhận để chia sẻ ảnh camera sau. Gửi mã trả lời về máy tính.'
+} else if(call){
+  document.title=el('title').textContent='FunBot · Gọi video'
+  el('pilot').hidden=el('fields').hidden=true
+  el('roles').hidden=false
+  el('guide').textContent='Chọn Tạo cuộc gọi trên máy tính và Nhận cuộc gọi trên iPhone. Cuộc gọi dùng camera trước và micrô, không điều khiển bánh.'
+  el('start').onclick=()=>chooseRole(false)
+  el('receive').onclick=()=>chooseRole(true)
+} else el('apply').disabled=true
+pc.ondatachannel=e=>{if(answer)attach(e.channel);else e.channel.close()}
+async function play(){
+  const v=el('remote')
+  try{await v.play();el('play').hidden=true}
+  catch{el('play').hidden=false}
+}
+pc.ontrack=e=>{
+  if(finished||!e.streams[0]) return
+  const remote=el('remote')
+  if(remote.srcObject!==e.streams[0])remote.srcObject=e.streams[0]
+  if(native||call){
+    el('room').hidden=remote.hidden=false
+  }
+  play()
+}
+el('play').onclick=play
+function toggle(kind,button,word) {
+  const track=stream?.getTracks().find(t=>t.kind===kind)
+  if(!track)return
+  track.enabled=!track.enabled
+  el(button).textContent=(track.enabled?'Tắt ':'Bật ')+word
+}
+el('mute').onclick=()=>toggle('audio','mute','micrô')
+el('camera').onclick=()=>toggle('video','camera','camera')
+async function capture() {
+  if(stream||(!call&&!el('media').checked))return
+  if(!navigator.mediaDevices?.getUserMedia)throw Error('media')
+  const source=await navigator.mediaDevices.getUserMedia({
+    video:native?false:{facingMode:'user',width:{ideal:640},height:{ideal:480},frameRate:{ideal:15,max:24}},
+    audio:{echoCancellation:true,noiseSuppression:true}
+  })
+  if(finished){source.getTracks().forEach(t=>t.stop());throw Error('cancel')}
+  stream=source
+  for(const track of source.getTracks()) {
+    pc.addTrack(track,source)
+    track.onended=()=>endSession('Thiết bị hình hoặc tiếng đã ngắt')
+  }
+  el('mute').hidden=false
+  if(!native){
+    el('camera').hidden=false
+    if(call){el('room').hidden=el('self').hidden=false;el('self').srcObject=source}
+  }
+  el('live').textContent=native?'Đã mở micrô':'Đã mở thiết bị hình và tiếng'
+}
+async function publish(desc){
+  await pc.setLocalDescription(desc)
+  if(pc.iceGatheringState!=='complete') await new Promise((resolve,reject)=>{
+    const timeout=setTimeout(()=>reject(Error('ICE')),12000)
+    pc.onicegatheringstatechange=()=>{
+      if(pc.iceGatheringState==='complete'){clearTimeout(timeout);resolve()}
+    }
+  })
+  if(finished)return
+  el('out').value=JSON.stringify({type:pc.localDescription.type,sdp:pc.localDescription.sdp,mode:label})
+  el('copy').disabled=false
+  statusText('Đã có mã gửi')
+}
+el('out').onclick=e=>e.target.select()
+el('copy').onclick=async()=>{
+  try {await navigator.clipboard.writeText(el('out').value);el('copy').textContent='Đã chép'}
+  catch{el('out').focus();el('out').select();el('copy').textContent='Hãy chọn Sao chép'}
+}
+function warnMedia(){
+  el('note').textContent='Chưa mở được thiết bị. Kiểm tra HTTPS, quyền micrô và camera, đóng ứng dụng khác đang dùng chúng.'+
+    (call?'':' Có thể bỏ chọn đàm thoại rồi thử lại.')
+  statusText('Thiếu quyền thiết bị')
+}
+el('pair').onclick=async()=>{
+  if(answer||waiting||finished||link)return
+  waiting=el('pair').disabled=true
+  el('note').textContent=''
+  try {await capture()} catch {if(!finished)warnMedia();waiting=el('pair').disabled=false;return}
+  try{
+    el('media').disabled=true
+    attach(pc.createDataChannel(label))
+    await publish(await pc.createOffer())
+    el('apply').disabled=false
+  }catch{fail()}finally{waiting=false}
+}
+el('apply').onclick=async()=>{
+  if(waiting||finished||(!answer&&!link))return
+  let desc
+  try{
+    desc=JSON.parse(el('input').value.trim())
+    if(desc.type!==(answer?'offer':'answer') || typeof desc.sdp!=='string' ||
+      desc.sdp.length>64000 || !desc.sdp.includes('m=application') ||
+      (desc.mode||'robart-1')!==label || (call && !desc.sdp.includes('m=video')))throw Error()
+  }catch{statusText('Kiểm tra mã nhận và chế độ ghép nối');return}
+  waiting=el('apply').disabled=true
+  el('note').textContent=''
+  if(answer && desc.sdp.includes('m=audio')) {
+    try{await capture()}catch{if(!finished)warnMedia();waiting=el('apply').disabled=false;return}
+  }
+  try{
+    el('media').disabled=true
+    statusText('Đang ghép nối…')
+    await pc.setRemoteDescription(desc)
+    if(answer)await publish(await pc.createAnswer())
+    if(!finished&&link?.readyState!=='open') timer=setTimeout(()=>endSession('Hết thời gian ghép nối'),120000)
+  }catch{endSession('Mã không hợp lệ · Hãy ghép lại')}
+  finally{waiting=false}
+}
+pc.onconnectionstatechange=()=>{if(['failed','disconnected','closed'].includes(pc.connectionState))fail()}
+for(const b of controls){
+  b.onpointerdown=e=>{
+    if(call||native||finished||!last||activePointer!==null||document.hidden||!e.isPrimary||e.button!==0||performance.now()-last>200)return
+    b.setPointerCapture(e.pointerId)
+    activePointer=e.pointerId
+    held=b.dataset.dir
+  }
+  b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{
+    if(activePointer!==null && (!e || e.pointerId===activePointer))release()
+  }
+  b.oncontextmenu=e=>e.preventDefault()
+}
+el('stop').onclick=stop
+el('end').onclick=()=>endSession()
+window.onblur=release
+window.onpagehide=()=>endSession()
+document.onvisibilitychange=()=>{if(document.hidden)stop()}
+if(!native&&!call)setInterval(()=>{
+  if(!finished&&last&&performance.now()-last>220){
+    last=0
+    release()
+    el('view').hidden=true
+    setDisabled(true)
+    statusText('Ảnh trễ · Đã gửi lệnh dừng')
+  }
+},50)
+</script></main></body></html>
