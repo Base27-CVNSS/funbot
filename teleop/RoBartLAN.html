@@ -30,6 +30,19 @@ figure{display:grid;place-items:center;position:relative;aspect-ratio:16/10;over
 #live{color:#9ce4c2}#note{color:#ffb098}#retry{display:inline-block;margin:15px 0}
 [hidden]{display:none!important}
 @media(max-width:480px){main{padding:13px}details{padding:14px}section{gap:6px}button{font-size:14px;padding:10px 7px}#pilot button{font-size:14px}}
+body{background:#101010;color:white}details{background:#1c1c1c;border-color:#383838}textarea,button{background:#282828;border-color:#444}
+button:hover{background:#373737}p,small{color:#d0d0d0}a,output,#note{color:#ff9b68}
+h1{display:inline-flex;align-items:center;gap:10px}body:not(.native) h1:before{content:'';width:32px;height:32px;background:url(../assets/icon.svg) center/contain no-repeat;flex-shrink:0}
+#pilot figure{max-height:52vh;margin-inline:auto}
+#stop{background:#c32f19}
+#pilot button:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid white;outline-offset:3px}
+#signature{display:block;border-top:1px solid #393939;padding:16px 0;margin-top:20px;font-size:13px}
+.native #signature{display:none}
+@media(max-height:550px) and (orientation:landscape){
+body:not(.native) main{max-width:100%;padding:10px 16px}
+#pilot{display:grid;grid-template-columns:1.15fr 1fr;column-gap:14px;align-items:center}#pilot figure{grid-row:1/4;width:100%;max-height:59vh}
+#pilot button{padding:10px 6px;font-size:14px}
+}
 </style>
 </head>
 <body><main>
@@ -61,6 +74,7 @@ figure{display:grid;place-items:center;position:relative;aspect-ratio:16/10;over
 <button id="play" hidden>Phát hình và tiếng</button><button id="mute" hidden>Tắt micrô</button><button id="camera" hidden>Tắt camera</button><button id="end">Kết thúc phiên</button>
 </section>
 <a id="retry" hidden href="">Bắt đầu phiên mới</a>
+<small id="signature">Long Ngo phát triển · Mã nguồn phục vụ học tập<br>Điều khiển dựa trên <a href="https://github.com/Base27-CVNSS/funbot/blob/main/LICENSE">RoBart · GPL v3</a></small>
 <script>
 'use strict'
 const el = id => document.getElementById(id)
