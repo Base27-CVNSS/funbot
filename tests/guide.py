@@ -16,6 +16,13 @@ with sync_playwright() as p:
         assert 'Long Ngo phát triển' in page.locator('footer').inner_text()
         assert 'Giấy phép MIT' in page.locator('footer').inner_text()
         assert page.locator('.machine img').evaluate('img=>img.naturalWidth>0')
+        assert page.evaluate("new Set([...document.querySelectorAll('[id]')].map(x=>x.id)).size === document.querySelectorAll('[id]').length")
+        page.evaluate("window.print=()=>window.printRequested=true")
+        page.click('#print')
+        assert page.evaluate('window.printRequested')
+        page.emulate_media(media='print')
+        assert page.locator('article:visible').count()==6
+        page.emulate_media(media='screen')
         page.get_by_role("button",name="Xoay phải 45 độ").click()
         page.get_by_role("button",name="Tiến một ô").click()
         assert '45°' in page.inner_text('#reading')
