@@ -2,6 +2,7 @@ name: FunBot checks
 on:
   push:
     branches: [main]
+    paths: ["ios/**", "docs/**", "hoverboard/**", "tests/**", ".github/workflows/verify.yml"]
   workflow_dispatch:
 permissions:
   contents: read

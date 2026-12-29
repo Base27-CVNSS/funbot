@@ -1,0 +1,27 @@
+name: Feather nRF52832
+on:
+  push:
+    branches: [main]
+    paths: ['hoverboard/**','.github/workflows/feather.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      BSP_URL: https://adafruit.github.io/arduino-board-index/package_adafruit_index.json
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: arduino/setup-arduino-cli@v2
+      - name: Install Adafruit BSP and PWM library
+        run: |
+          arduino-cli core update-index --additional-urls "$BSP_URL"
+          arduino-cli core install adafruit:nrf52 --additional-urls "$BSP_URL"
+          arduino-cli lib install nRF52_PWM@1.0.1
+      - name: Compile sketch without flashing hardware
+        run: arduino-cli compile --fqbn adafruit:nrf52:feather52832 hoverboard
+

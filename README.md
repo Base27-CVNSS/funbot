@@ -10,7 +10,7 @@ Dùng iPhone để quan sát, trò chuyện và thử điều khiển đế hai 
 
 ## Thử gọi trước khi lắp khung
 
-1. Mở [cuộc gọi thử](https://base27-cvnss.github.io/funbot/teleop/RoBartLAN.html?call) trên máy tính và Safari trên iPhone cùng Wi-Fi riêng. Dùng camera trước, màn hình hướng về người đối diện. Phải được tất cả người tham gia đồng ý.
+1. Mở [cuộc gọi thử](https://base27-cvnss.github.io/funbot/docs/teleop/RoBartLAN.html?call) trên máy tính và Safari trên iPhone cùng Wi-Fi riêng. Dùng camera trước, màn hình hướng về người đối diện. Phải được tất cả người tham gia đồng ý.
 2. Máy tính chọn **Tạo cuộc gọi → Tạo mã mời** và cấp quyền camera, micrô. Chuyển nguyên mã gửi qua kênh riêng. iPhone chọn **Nhận cuộc gọi**, dán mã rồi **Xác nhận**. Cho phép camera và micrô.
 3. Chuyển mã trả lời từ iPhone về ô nhận của máy tính rồi xác nhận. Nếu trình duyệt chặn tự phát âm thanh, bấm **Phát hình và tiếng**. Bấm **Kết thúc phiên** để đóng luồng. Chế độ này không điều khiển bánh.
 
@@ -34,7 +34,7 @@ Truy cập [sổ tay](http://127.0.0.1:8080/) trên chính máy tính. Lệnh n�
 | 2. Khung | Xem [14 tệp STL và 3MF](parts/). Gá 0° hoặc 15°, cố định iPhone ngang, camera sau nhìn về trước. Hình minh họa không theo tỉ lệ. |
 | 3. Dây tín hiệu | DIR / BRAKE / STOP / PWM bên trái A0 / A1 / A2 / A3, bên phải 11 / 7 / 15 / 16. Đối chiếu [sơ đồ](docs/Schematic.txt) và mức điện áp từng bo trước khi nối. Không cấp trực tiếp pin xe cho Feather. |
 | 4. Feather | Trong Arduino IDE cài Adafruit nRF52 và nRF52_PWM. Chọn đúng Feather nRF52832. Mở [sketch](hoverboard/hoverboard.ino), Verify và Upload khi phần động lực cách ly. Kiểm tra “Setup complete” ở 115200 baud. |
-| 5. iOS | Mở [RoBart.xcodeproj](ios/RoBart/RoBart.xcodeproj) trên Mac. Chọn Team, đổi Bundle ID, kiểm tra Widget/Watch nếu Xcode yêu cầu, chạy scheme RoBart trên máy thật. Cho phép camera, Bluetooth và mạng cục bộ. Chọn vai trò Robot. |
+| 5. iOS | Mở [RoBart.xcodeproj](ios/RoBart/RoBart.xcodeproj) trên Mac. Chọn Team, đổi Bundle ID, kiểm tra target Watch nếu Xcode yêu cầu, chạy scheme RoBart trên máy thật. Cho phép camera, Bluetooth và mạng cục bộ. Chọn vai trò Robot. |
 | 6. WebRTC | Máy tính mở [bàn điều khiển](http://127.0.0.1:8080/teleop/RoBartLAN.html). iPhone mở WebRTC trong ứng dụng. Trao đổi mã mời và trả lời. Xác minh ảnh, kiểm tra STOP và chỉ mở khóa tại iPhone khi người trực đã sẵn sàng. Giữ để quay, nhả để dừng. |
 
 Muốn đàm thoại kèm điều khiển, chọn gửi hình và tiếng trước khi tạo mã. Trên iPhone chọn cho phép đàm thoại trước khi xác nhận. Máy tính nhận chuỗi ảnh từ camera sau ARKit, màn hình iPhone phía sau hiển thị người lái. Âm thanh chiều iPhone về máy tính còn phụ thuộc quyền micrô của WKWebView. Nếu thiết bị từ chối, bỏ chọn micrô và thử lại. **DỪNG VÀ KHÓA** vẫn duy trì cuộc gọi. Đóng hẳn bảng WebRTC để kết thúc.
@@ -59,7 +59,7 @@ Các thử nghiệm trình duyệt dùng cầu nối iOS mô phỏng và thiết
 ## Nguồn và thay đổi ngày 29/12/2026
 
 - RoBart © 2024–2026 Bart Trzynadlowski. [Dự án gốc](https://github.com/trzy/RoBart), [tài liệu gốc](README-RoBart.md), [tài liệu kỹ thuật LAN của nhánh tham khảo](docs/ROBART-VI.md). Các ghi chú cũ về AI, debug và trạng thái motor có thể khác bản FunBot. Sử dụng hướng dẫn hiện hành ở trên.
-- Bản FunBot do Base27-CVNSS duy trì. Giao diện web tiếng Việt, lưu tiến độ và in sổ tay, gói mẫu 3D, gọi hình WebRTC độc lập, luồng hình người lái và âm thanh tùy chọn khi thử bánh, kết thúc phiên và khóa truyền động. Đổi tên hiển thị ứng dụng, Việt hóa cài đặt, bỏ thông tin đội ký cũ, tắt tự khởi động trợ lý giọng nói và mặc định ghi hình tác vụ. Không nhập khóa dịch vụ vào bản thử.
+- Bản FunBot do Base27-CVNSS duy trì. Giao diện web tiếng Việt, lưu tiến độ và in sổ tay, gói mẫu 3D, gọi hình WebRTC độc lập, luồng hình người lái và âm thanh tùy chọn khi thử bánh, kết thúc phiên và khóa truyền động. Đổi tên hiển thị ứng dụng, Việt hóa cài đặt, bỏ thông tin đội ký cũ, tắt tự khởi động trợ lý giọng nói và mặc định tắt ghi hình tác vụ. Không nhập khóa dịch vụ vào bản thử.
 - [GPL phiên bản 3](LICENSE) theo RoBart, giữ nguyên các thông báo và giấy phép riêng của thành phần bên thứ ba. Phông [Be Vietnam Pro từ Google Fonts](https://github.com/google/fonts/tree/main/ofl/bevietnampro) được phục vụ tại chỗ theo [SIL OFL](docs/assets/OFL.txt).
-- GitHub Pages dùng nội dung thư mục `docs/`. Có thể đặt Settings → Pages → Deploy from a branch → main → /docs để phát hành trực tiếp khi thay đổi mã.
+- GitHub Pages dùng nội dung thư mục `docs/`. Trang hiện triển khai từ main ở thư mục gốc. Tệp index.html chuyển hướng sang docs/index.html. Nhánh gh-pages là bản xuất tĩnh của thư mục docs.
 
